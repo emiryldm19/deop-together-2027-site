@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10192a">
+  <title>DEOP Together — 2026 / 2027</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header><div class="nav">
+    <a class="brand" href="#"><span class="mark">///</span> deop<span class="gold">.</span><span class="brand-sep"></span><span class="brand-note">Together</span></a>
+    <nav aria-label="Main navigation"><button data-switch="message">Messages</button><button data-switch="memory">Memories</button><button data-switch="vision">Vision</button></nav>
+    <button class="primary" data-compose="message">＋ Contribute</button>
+  </div></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> DEOP · YEAR-END CELEBRATION</p><h1>One team.<br>A new <em>chapter.</em></h1><p class="lead">Celebrating the people behind the progress. Remember the moments we shared in 2026, and imagine the possibilities we can build together in 2027.</p><div class="actions"><button class="primary" data-compose="message">Leave a message</button><button class="outline" data-switch="memory">Explore memories</button></div></div>
+      <div class="hero-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><span class="spark s1">✧</span><span class="spark s2">✦</span><span class="spark s3">·</span><div class="past">2026</div><div class="future">2027<span>.</span></div><div class="rule"></div><p class="eyebrow">THE NEXT CHAPTER BEGINS IN</p><div id="countdown" class="countdown"><div><b>--</b><small>Days</small></div><div><b>--</b><small>Hours</small></div><div><b>--</b><small>Minutes</small></div><div><b>--</b><small>Seconds</small></div></div><small class="time-note">Toronto · Eastern Time</small></div>
+    </section>
+    <section id="walls">
+      <div class="section-head"><div><p class="eyebrow">OUR SHARED SPACE</p><h2>The DEOP walls</h2><p>Three spaces. One team. Make your mark.</p></div><div class="stats"><span class="dot"></span> <span id="total">—</span> contributions</div></div>
+      <div class="wall-tabs" role="tablist" aria-label="DEOP walls">
+        <button class="wall-tab selected" role="tab" aria-selected="true" data-tab="message"><span class="wall-icon message">✳</span><span><strong>Team Message Wall</strong><small>Celebrate our people</small></span><b class="count" id="count-message">—</b></button>
+        <button class="wall-tab" role="tab" aria-selected="false" data-tab="memory"><span class="wall-icon memory">◫</span><span><strong>2026 Memories</strong><small>Remember our year</small></span><b class="count" id="count-memory">—</b></button>
+        <button class="wall-tab" role="tab" aria-selected="false" data-tab="vision"><span class="wall-icon vision">✦</span><span><strong>2027 Vision Wall</strong><small>Build our future</small></span><b class="count" id="count-vision">—</b></button>
+      </div>
+      <div class="board" role="tabpanel">
+        <div class="board-head"><div><p class="eyebrow" id="board-eyebrow">Celebrate our people</p><h3 id="board-title">Words that matter.</h3><p id="board-description">Recognize a teammate or share a New Year wish.</p></div><button class="primary" id="write">＋ Write a message</button></div>
+        <div class="toolbar"><div class="filters" id="filters"></div><div class="search"><input id="search" type="search" placeholder="Search the wall…" aria-label="Search contributions"><select id="sort" aria-label="Sort contributions"><option value="newest">Newest</option><option value="liked">Most loved</option></select></div></div>
+        <div id="posts" aria-live="polite"><div class="empty">Loading the wall…</div></div>
+      </div>
+    </section>
+    <section class="closing"><span class="closing-icon">✦</span><div><h3>Here's to what we'll build together.</h3><p>Happy New Year, DEOP team.</p></div><button class="outline" data-compose="vision">Share a 2027 wish</button></section>
+  </main>
+  <footer><span class="brand">deop<span class="gold">.</span><span class="brand-note">Together</span></span><span>Made for the DEOP team · 2026–2027</span><span id="mode">Public celebration board</span></footer>
+  <dialog id="composer"><form id="post-form"><div class="modal-head"><div><p class="eyebrow">DEOP TOGETHER</p><h2 id="form-title">Write a message</h2></div><button class="close" type="button" data-close="composer" aria-label="Close">×</button></div>
+    <p class="public-notice">Anyone with the link can see your contribution. Do not share confidential company or personal information.</p><label>Wall<select name="kind" id="kind"><option value="message">Team Message Wall</option><option value="memory">2026 Memories</option><option value="vision">2027 Vision Wall</option></select></label>
+    <div class="form-row"><label>Your name<input name="name" required maxlength="60" placeholder="Your name" autocomplete="name"></label><label>Category<select name="category" id="category" required></select></label></div>
+    <label>Title<input name="title" required maxlength="100" placeholder="Give your contribution a title"></label>
+    <label><span id="body-label">Your message</span><textarea name="body" required rows="5" maxlength="800" placeholder="Make your mark…"></textarea></label>
+    <div id="photo-field" hidden><label>Photo (optional)<input type="file" id="photo" accept="image/jpeg,image/png,image/webp"></label><small>Up to 2 MB. Only share photos approved for public viewing.</small><img id="photo-preview" alt="Selected photo preview" hidden></div>
+    <p class="error" id="form-error" role="alert"></p><div class="modal-actions"><button type="button" class="outline" data-close="composer">Cancel</button><button class="primary" type="submit" id="submit">Post to wall</button></div>
+  </form></dialog>
+  <dialog id="access"><form id="access-form"><div class="modal-head"><div><p class="eyebrow">DEOP TEAM ACCESS</p><h2>Welcome, team.</h2></div></div><p>Enter the internal access code to view the celebration board.</p><label>Team access code<input name="password" type="password" required autocomplete="current-password"></label><p class="error" id="access-error"></p><button class="primary">Unlock the walls</button></form></dialog>
+  <dialog id="lightbox"><button class="close" data-close="lightbox" aria-label="Close photo">×</button><img id="enlarged" alt="Shared memory"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
