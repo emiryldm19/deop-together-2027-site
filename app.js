@@ -6,7 +6,8 @@ const walls = {
   vision:{eyebrow:"Build our future",heading:"Imagine what's next.",desc:"What would you love to learn, build, or achieve together in 2027? Share a vision and inspire the team.",action:"Share your vision",empty:"Plant the first idea",prompt:"What should we build, learn or celebrate in 2027?",icon:"✦",categories:["Innovation","Learning & Growth","Team Culture","Customer Impact","Personal Goal"]}
 };
 let active="message", filter="All", posts=[], authorized=false, loaded=false, photo=null, toastTimer, pending=null;
-const API="https://deop-together-2027.comelymoss8.chatgpt.site";
+const API="https://prmcscduhvkpmxhpuomq.supabase.co/functions/v1/deop-board";
+const API_KEY="sb_publishable_cKwaTrqhDTFLXjEWka1h0g_GW_0z03x";
 let visitor;
 try{ visitor=localStorage.getItem("deop-pages-visitor"); }catch{}
 if(!visitor||!(/^[a-f0-9]{64}$/).test(visitor)){
@@ -18,15 +19,15 @@ function button(cls,label,click){const b=el("button",cls,label);b.type="button";
 function toast(message){$("toast").textContent=message;$("toast").hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").hidden=true,4000);}
 async function api(path,method="GET",body){
   if(path==="/api/session")return {authorized:true,demo:false};
-  const headers={"Content-Type":"text/plain;charset=UTF-8"};
+  const headers={"Content-Type":"application/json",apikey:API_KEY};
   let data={visitor,action:"list"};
   if(path==="/api/posts"&&method==="POST")data={...body,visitor};
   else if(path.endsWith("/like"))data={visitor,action:"like",id:path.split("/")[3],liked:body.liked};
   else if(method==="DELETE")data={visitor,action:"delete",id:path.split("/")[3]};
-  const res=await fetch(API+"/api/pages-board",{method:"POST",headers,body:JSON.stringify(data),credentials:"omit",cache:"no-store",mode:"cors"});
+  const res=await fetch(API,{method:"POST",headers,body:JSON.stringify(data),credentials:"omit",cache:"no-store",mode:"cors"});
   const result=await res.json();
   if(!res.ok)throw new Error(result.error||"Something went wrong.");
-  if(result.posts)result.posts=result.posts.map(p=>({...p,has_photo:!!p.photo,created:new Date(p.created).toISOString()}));
+  if(result.posts)result.posts=result.posts.map(p=>({...p,has_photo:!!p.has_photo,created:new Date(p.created).toISOString()}));
   return result;
 }
 function countdown(){
@@ -61,7 +62,7 @@ function renderPosts(){
   const grid=el("div","grid");
   for(const p of result){
     const card=el("article","post");
-    if(p.has_photo){const image=document.createElement("img");image.src=API+"/api/photo/"+encodeURIComponent(p.id);image.alt=p.title;image.loading="lazy";const view=button("post-photo","",()=>{$("enlarged").src=image.src;$("lightbox").showModal();});view.setAttribute("aria-label","Enlarge "+p.title);view.append(image);card.append(view);}
+    if(p.has_photo){const image=document.createElement("img");image.src=API+"?photo="+encodeURIComponent(p.id);image.alt=p.title;image.loading="lazy";const view=button("post-photo","",()=>{$("enlarged").src=image.src;$("lightbox").showModal();});view.setAttribute("aria-label","Enlarge "+p.title);view.append(image);card.append(view);}
     const content=el("div","post-content");
     content.append(el("span","tag",p.category),el("h4","",p.title),el("p","body",p.body));
     const foot=el("div","post-foot"),author=el("div","author");
